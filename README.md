@@ -13,7 +13,7 @@ Works on 2D images and z-stacks. Runs on any computer's CPU (Mac, Windows, Linux
 3. Click **Manage update sites** (bottom left).
 4. Click **Add Unlisted Site**. In the new row, type:
    - **Name:** `Cilia Detector`
-   - **URL:** `https://amankukde.github.io/cilia-detector-fiji/`
+   - **URL:** `https://juglab.github.io/cilia-detector-fiji/`
 5. Make sure its box is ticked. Click **Apply and Close**, then **Apply Changes** (it downloads about 180 MB).
 6. **Restart Fiji.**
 
@@ -74,7 +74,7 @@ Check the outlines on 2–3 of your images before trusting the numbers:
 | A file does not open | Open it once with *File › Import › Bio-Formats*, then start the detector. |
 | Very slow (over a minute) | Normal for very large tiled scans; try a cropped region first. |
 
-Questions, or images where it works badly: open an issue at https://github.com/AmanKukde/cilia-detector-fiji/issues
+Questions, or images where it works badly: open an issue at https://github.com/juglab/cilia-detector-fiji/issues
 
 ---
 
