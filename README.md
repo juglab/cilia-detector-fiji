@@ -46,17 +46,18 @@ You now have **Plugins › Cilia › Cilia Detect-inator**. Future improvements 
    - Press **Find cilia**. The first run takes a few seconds longer while the model loads.
 4. **Step 2, Check**: an image named *Cilia check* opens (the maximum projection of your stack) with a numbered outline around each cilium. The same numbers appear in the list on the right.
 
-<p align="center"><img src="docs/colour_key.png" width="760" alt="Colour key: yellow cilium, magenta cut by the image edge, red removed by you, cyan added by you"></p>
+<p align="center"><img src="docs/colour_key.png" width="760" alt="Colour key: yellow cilium, magenta cut by the image edge, red removed by you, cyan added by you, grey outside your length range"></p>
 
 <p align="center"><img src="docs/result_image.png" width="460" alt="Example result: numbered outlines on the example image; number 1 removed (red), 6 selected in the list (white), 16 added by hand (cyan)"><br>
-<sub>Example result: #1 removed (red), #6 selected in the list (white), #16 drawn by hand along a faint cilium (cyan).</sub></p>
+<sub>Example result: #1 removed (red), #6 selected in the list (white), #10 and #14 shorter than the 2 µm limit (grey), #16 drawn by hand along a faint cilium (cyan).</sub></p>
 
    - **Wrong one?** Click it on the image, or press *Remove* beside it in the list. *Restore* brings it back.
    - **Missed one?** Pick a line tool in the Fiji bar (freehand or segmented line) and draw along the cilium. It is added when you let go. *Delete* beside it in the list removes it again.
    - **Undo** steps back through every change.
    - Click a row in the list to highlight that cilium on the image (white).
+   - **Length limits (optional):** *Keep lengths from [ ] to [ ] µm* leaves out anything shorter or longer, e.g. small specks or long fibres that are not cilia. They turn grey, are not counted, and appear in the table as `filtered`. *Keep anyway* overrides it for one cilium. Empty boxes mean no limit; the values are remembered and also used in folder mode.
 5. **Step 3, Save**: press **Save results**. Next to your image you get:
-   - `<image>_cilia.csv`: one row per cilium, with its length in µm and whether you removed or added it
+   - `<image>_cilia.csv`: one row per cilium, numbered as on the image, with its length in µm and its status (kept, removed, filtered, added by hand)
    - `<image>_cilia_outlines.zip`: the outlines (open in Fiji's ROI Manager)
    - `<image>_cilia.png`: a picture with the outlines drawn on
    - `<image>_cilia_corrections/`: your corrections (useful to us for improving the detector)
