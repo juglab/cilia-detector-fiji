@@ -1,12 +1,81 @@
-# Cilia Detector — Fiji update site
+# Cilia Detector for Fiji
 
-This repository is a Fiji update site. It is not meant to be cloned.
+Finds primary cilia in fluorescence images, measures their length, and lets you fix mistakes by hand.
+Works on 2D images and z-stacks. Runs on any computer's CPU (Mac, Windows, Linux): no GPU, no Python, no account.
 
-**Install in Fiji:** Help › Update... › Manage update sites › Add Unlisted Site
-- Name: `Cilia Detector`
-- URL: `https://amankukde.github.io/cilia-detector-fiji/`
+---
 
-Tick it, Apply and Close, Apply Changes, restart Fiji. Then use **Plugins › Cilia › Cilia Detector**.
+## 1. Install (once, about 5 minutes)
 
-Contents: the Cilia Detector plugin, ONNX Runtime 1.20.0 (MIT licence, Microsoft), and the detector model.
-Runs on the CPU on Mac, Windows and Linux.
+1. **Get Fiji** from https://fiji.sc and unzip it somewhere you can write to (e.g. your Desktop or Documents).
+   A Fiji installed by IT in a locked folder cannot add plugins; if Fiji says *"cannot be updated because it is read-only"*, download your own copy.
+2. Start Fiji. Go to **Help › Update...** and wait until it finishes checking.
+3. Click **Manage update sites** (bottom left).
+4. Click **Add Unlisted Site**. In the new row, type:
+   - **Name:** `Cilia Detector`
+   - **URL:** `https://amankukde.github.io/cilia-detector-fiji/`
+5. Make sure its box is ticked. Click **Apply and Close**, then **Apply Changes** (it downloads about 180 MB).
+6. **Restart Fiji.**
+
+You now have **Plugins › Cilia › Cilia Detector**. Future improvements arrive through Fiji's normal **Help › Update...**
+
+---
+
+## 2. Try it on your data (first image, about 2 minutes)
+
+1. **Open your image** in Fiji as usual (drag the file onto the Fiji bar). `.tif`, `.czi`, `.nd2`, `.lif`, `.oir`, `.ims` all work.
+2. Start **Plugins › Cilia › Cilia Detector**. One window opens with three steps.
+3. **Step 1, Choose image**
+   - *Image:* your open image is already picked (or use *Open...*).
+   - *Cilia channel:* the channel with your cilia stain (e.g. ARL13B, acetylated tubulin).
+   - *Pixel size:* read from the file. If it says **missing**, type the size of one pixel in µm (from your microscope settings, e.g. `0.065`). This matters: wrong pixel size means wrong lengths and missed cilia.
+   - Press **Find cilia**. The bar shows progress and time left (the first run takes a few seconds longer to load the model).
+4. **Step 2, Check**: an image named *Cilia check* opens (the maximum projection of your stack) with numbered outlines.
+
+   | Colour | Meaning |
+   |---|---|
+   | yellow | cilium |
+   | magenta | cut by the image edge (its length is too short) |
+   | red | removed by you |
+   | cyan | added by you |
+
+   - **Wrong one?** Click it on the image, or press *Remove* beside it in the list on the right. Press *Restore* to bring it back.
+   - **Missed one?** Pick a line tool in the Fiji bar (freehand or segmented line) and draw along the cilium. It is added when you let go. Press *Delete* beside it in the list to remove it.
+   - **Undo** steps back through every change.
+   - Click a row in the list to highlight that cilium on the image.
+5. **Step 3, Save**: press **Save results**. Next to your image you get:
+   - `<image>_cilia.csv`: one row per cilium, with its length in µm and whether you removed or added it
+   - `<image>_cilia_outlines.zip`: the outlines (open in Fiji's ROI Manager)
+   - `<image>_cilia.png`: a picture with the outlines drawn on
+   - `<image>_cilia_corrections/`: your corrections (useful to us for improving the detector)
+
+**Many images at once:** *More options › Run on a folder of images...*. Choose the folder and the cilia channel; results go to a `cilia_results` folder inside it, plus `all_images_summary.csv` (number of cilia and median length per image). Check a few images by hand first.
+
+---
+
+## 3. Is it working well on my images?
+
+Check the outlines on 2–3 of your images before trusting the numbers:
+
+- **It finds things that are not cilia** (long fibres, bright dots, cell edges): remove them, save, and tell us which kind of image.
+- **It misses obvious cilia**: check the channel and the pixel size first. Then add the missed ones, save, and send us the image and the corrections folder.
+- **Lengths:** measured on the maximum projection, so cilia tilted in z come out a little shorter than in 3D.
+- The detector was trained mostly on 60–100× confocal images of cultured cells and tissue sections. Other magnifications and stains work but should be checked more carefully.
+
+---
+
+## 4. Problems?
+
+| What you see | What to do |
+|---|---|
+| No *Cilia* entry in the Plugins menu | The update site was not applied, or Fiji was not restarted. Repeat step 1. |
+| *"cannot be updated because it is read-only"* | Your Fiji is in a locked folder. Download your own copy from fiji.sc. |
+| *Pixel size: missing* | Your file has no calibration. Type the pixel size in µm. |
+| A file does not open | Open it once with *File › Import › Bio-Formats*, then start the detector. |
+| Very slow (over a minute) | Normal for very large tiled scans; try a cropped region first. |
+
+Questions, or images where it works badly: open an issue at https://github.com/AmanKukde/cilia-detector-fiji/issues
+
+---
+
+*This repository is the Fiji update site itself (plugin, ONNX Runtime 1.20.0 under the MIT licence, and the detector model). You do not need to download anything from it by hand.*
