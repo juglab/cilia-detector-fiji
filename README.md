@@ -1,9 +1,9 @@
-# Cilia Detector for Fiji
+# Cilia Detect-inator for Fiji
 
 Finds primary cilia in fluorescence images, measures their length, and lets you fix mistakes by hand.
 Works on 2D images and z-stacks. Runs on any computer's CPU (Mac, Windows, Linux): no GPU, no Python, no account.
 
-<p align="center"><img src="docs/panel_2_result.png" width="760" alt="The Cilia Detector window: steps on the left, a numbered list of all cilia on the right"></p>
+<p align="center"><img src="docs/panel_2_result.png" width="760" alt="The Cilia Detect-inator window: steps on the left, a numbered list of all cilia on the right"></p>
 
 ---
 
@@ -14,12 +14,12 @@ Works on 2D images and z-stacks. Runs on any computer's CPU (Mac, Windows, Linux
 2. Start Fiji. Go to **Help › Update...** and wait until it finishes checking.
 3. Click **Manage update sites** (bottom left).
 4. Click **Add Unlisted Site**. In the new row, type:
-   - **Name:** `Cilia Detector`
+   - **Name:** `Cilia Detect-inator`
    - **URL:** `https://juglab.github.io/cilia-detector-fiji/`
 5. Make sure its box is ticked. Click **Apply and Close**, then **Apply Changes** (it downloads about 180 MB).
 6. **Restart Fiji.**
 
-You now have **Plugins › Cilia › Cilia Detector**. Future improvements arrive through Fiji's normal **Help › Update...**
+You now have **Plugins › Cilia › Cilia Detect-inator**. Future improvements arrive through Fiji's normal **Help › Update...**
 
 ---
 
@@ -36,7 +36,7 @@ You now have **Plugins › Cilia › Cilia Detector**. Future improvements arriv
 </tr></table>
 
 1. **Open your image** in Fiji as usual (drag the file onto the Fiji bar). `.tif`, `.czi`, `.nd2`, `.lif`, `.oir`, `.ims` all work.
-2. Start **Plugins › Cilia › Cilia Detector**. One window opens with three steps.
+2. Start **Plugins › Cilia › Cilia Detect-inator**. One window opens with three steps.
 3. **Step 1, Choose image**
    - *Image:* your open image is already picked (or use *Open...*, or *Or try the example image*).
    - *Cilia channel:* the channel with your cilia stain (e.g. ARL13B, acetylated tubulin).
