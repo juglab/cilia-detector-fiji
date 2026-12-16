@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" width="260" alt="Cilia Detect-inator logo"></p>
+
 # Cilia Detect-inator for Fiji
 
 Finds primary cilia in fluorescence images, measures their length, and lets you fix mistakes by hand.
