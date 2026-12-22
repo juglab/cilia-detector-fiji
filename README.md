@@ -71,6 +71,8 @@ You now have **Plugins › Cilia › Cilia Detect-inator**. Future improvements 
 Check the outlines on 2–3 of your images before trusting the numbers:
 
 - **It finds things that are not cilia** (long fibres, bright dots, cell edges): remove them, save, and tell us which kind of image.
+- **Tubulin stains** (acetylated or other tubulin): if the microtubules inside the cells are stained too, pieces of them can be outlined as cilia. The December 2026 model does this more often than the previous one. Check these images closely, or use a marker such as ARL13B if you have it.
+- **Updated from an earlier version?** The new model finds more cilia, so counts change. Do not mix results from the two versions in one experiment; run all images again.
 - **It misses obvious cilia**: check the channel and the pixel size first. Then add the missed ones, save, and send us the image and the corrections folder.
 - **Lengths** are measured on the maximum projection, so cilia tilted in z come out a little shorter than in 3D.
 - The detector was trained mostly on 60–100× confocal images of cultured cells and tissue sections. Other magnifications and stains work but should be checked more carefully.
