@@ -66,6 +66,7 @@ You now have **Plugins › Cilia › Cilia Detect-inator**. Future improvements 
    - `<image>_cilia_outlines.zip`: the outlines (open in Fiji's ROI Manager)
    - `<image>_cilia.png`: a picture with the outlines drawn on
    - `<image>_cilia_corrections/`: your corrections (useful to us for improving the detector)
+   - `<image>_CQP.tif` and `<image>_CQP_settings.txt`, only if you tick *Also save a file for CiliaQ*: your final cilia in a form [CiliaQ](https://github.com/hansenjn/CiliaQ) can open directly, to measure stain intensity and more. Skip CiliaQ Preparator; the settings file lists what to enter. The image is flat (2D), so cilia tilted in z come out shorter than in 3D, and CiliaQ's lengths depend on its blur setting. Works in folder mode too.
 
 **Many images at once:** *More options › Run on a folder of images...*. Choose the folder, the cilia channel and (optional) the nucleus and basal body channels. Put each condition in its own subfolder to compare them. Results go to a `cilia_results` folder inside it, with `all_images_summary.csv` (one row per image, including any warning) and `per_condition_summary.csv` (one row per subfolder). Check a few images by hand first.
 
