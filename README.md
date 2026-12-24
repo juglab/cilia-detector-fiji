@@ -3,6 +3,7 @@
 # Cilia Detect-inator for Fiji
 
 Finds primary cilia in fluorescence images, measures their length, and lets you fix mistakes by hand.
+**Made for ARL13B-type cilia stains. Not recommended for tubulin stains** (acetylated or other).
 Works on 2D images and z-stacks. Runs on any computer's CPU (Mac, Windows, Linux): no GPU, no Python, no account.
 
 <p align="center"><img src="docs/panel_2_result.png" width="760" alt="The Cilia Detect-inator window: steps on the left, a numbered list of all cilia on the right"></p>
@@ -41,28 +42,32 @@ You now have **Plugins › Cilia › Cilia Detect-inator**. Future improvements 
 2. Start **Plugins › Cilia › Cilia Detect-inator**. One window opens with three steps.
 3. **Step 1, Choose image**
    - *Image:* your open image is already picked (or use *Open...*, or *Or try the example image*).
-   - *Cilia channel:* the channel with your cilia stain (e.g. ARL13B, acetylated tubulin).
+   - *Cilia channel:* the channel with your ARL13B-type cilia stain.
+   - *Nucleus channel (optional):* pick your DAPI/Hoechst channel to also get cilia per 100 nuclei. Use it to compare conditions stained and imaged the same way; it is not the percentage of ciliated cells.
+   - *Basal body channel (optional):* pick your basal body stain (e.g. gamma-tubulin, CEP164) if you have one. Short objects without a basal body nearby are then marked *please check* (see step 2). Without this channel nothing is marked.
    - *Pixel size:* read from the file. If it says **missing**, type the size of one pixel in µm (from your microscope settings, e.g. `0.065`). This matters: a wrong pixel size gives wrong lengths and missed cilia.
    - Press **Find cilia**. The first run takes a few seconds longer while the model loads.
 4. **Step 2, Check**: an image named *Cilia check* opens (the maximum projection of your stack) with a numbered outline around each cilium. The same numbers appear in the list on the right.
 
-<p align="center"><img src="docs/colour_key.png" width="760" alt="Colour key: yellow cilium, magenta cut by the image edge, red removed by you, cyan added by you, grey outside your length range"></p>
+<p align="center"><img src="docs/colour_key.png" width="760" alt="Colour key: yellow cilium, magenta cut by the image edge, red removed by you, cyan added by you, grey outside your length range, orange please check"></p>
 
 <p align="center"><img src="docs/result_image.png" width="460" alt="Example result: numbered outlines on the example image; number 1 removed (red), 6 selected in the list (white), 16 added by hand (cyan)"><br>
-<sub>Example result: #1 removed (red), #6 selected in the list (white), #10 and #14 shorter than the 2 µm limit (grey), #16 drawn by hand along a faint cilium (cyan).</sub></p>
+<sub>Example result: #1 removed (red), #6 selected in the list (white), #14 shorter than the 2 µm limit (grey), #16 drawn by hand along a faint cilium (cyan).</sub></p>
 
    - **Wrong one?** Click it on the image, or press *Remove* beside it in the list. *Restore* brings it back.
    - **Missed one?** Pick a line tool in the Fiji bar (freehand or segmented line) and draw along the cilium. It is added when you let go. *Delete* beside it in the list removes it again.
+   - **Orange = please check** (only with a basal body channel): short objects, under 1.5 µm, with no basal body nearby. Some are real cilia, some are only bright dots. *Show next* jumps to each one; press *Keep* or *Remove*. You can skip this: they stay counted as cilia, and the results also give the number without the unchecked ones.
    - **Undo** steps back through every change.
    - Click a row in the list to highlight that cilium on the image (white).
    - **Length limits (optional):** *Keep lengths from [ ] to [ ] µm* leaves out anything shorter or longer, e.g. small specks or long fibres that are not cilia. They turn grey, are not counted, and appear in the table as `filtered`. *Keep anyway* overrides it for one cilium. Empty boxes mean no limit; the values are remembered and also used in folder mode.
 5. **Step 3, Save**: press **Save results**. Next to your image you get:
    - `<image>_cilia.csv`: one row per cilium, numbered as on the image, with its length in µm and its status (kept, removed, filtered, added by hand)
+   - `<image>_cilia_summary.csv`: one row for the image (number of cilia, median length, cilia per 100 nuclei if you chose a nucleus channel, any warning, how many are still to check, and the number of cilia without those)
    - `<image>_cilia_outlines.zip`: the outlines (open in Fiji's ROI Manager)
    - `<image>_cilia.png`: a picture with the outlines drawn on
    - `<image>_cilia_corrections/`: your corrections (useful to us for improving the detector)
 
-**Many images at once:** *More options › Run on a folder of images...*. Choose the folder and the cilia channel; results go to a `cilia_results` folder inside it, plus `all_images_summary.csv` (number of cilia and median length per image). Check a few images by hand first.
+**Many images at once:** *More options › Run on a folder of images...*. Choose the folder, the cilia channel and (optional) the nucleus and basal body channels. Put each condition in its own subfolder to compare them. Results go to a `cilia_results` folder inside it, with `all_images_summary.csv` (one row per image, including any warning) and `per_condition_summary.csv` (one row per subfolder). Check a few images by hand first.
 
 ---
 
@@ -71,11 +76,12 @@ You now have **Plugins › Cilia › Cilia Detect-inator**. Future improvements 
 Check the outlines on 2–3 of your images before trusting the numbers:
 
 - **It finds things that are not cilia** (long fibres, bright dots, cell edges): remove them, save, and tell us which kind of image.
-- **Tubulin stains** (acetylated or other tubulin): if the microtubules inside the cells are stained too, pieces of them can be outlined as cilia. The December 2026 model does this more often than the previous one. Check these images closely, or use a marker such as ARL13B if you have it.
-- **Updated from an earlier version?** The new model finds more cilia, so counts change. Do not mix results from the two versions in one experiment; run all images again.
+- **Bright dots:** very short, bright ARL13B dots can be counted as cilia, more often than in the previous version. A basal body channel helps to find them (orange, *please check*).
+- **Tubulin stains** (acetylated or other tubulin) are **not recommended**. Pieces of stained microtubules can be outlined as cilia, and in our re-analysis of one published tubulin-stained dataset the tool confirmed only 1 of 4 reported differences. The tool warns when an image looks like this, but the warning does not catch every case.
+- **Updated from an earlier version?** The model changed on 24 December 2026. It finds more short cilia, so counts change. Do not mix results from two versions in one experiment; run all images again. The `model` column in the tables says which one was used.
 - **It misses obvious cilia**: check the channel and the pixel size first. Then add the missed ones, save, and send us the image and the corrections folder.
 - **Lengths** are measured on the maximum projection, so cilia tilted in z come out a little shorter than in 3D.
-- The detector was trained mostly on 60–100× confocal images of cultured cells and tissue sections. Other magnifications and stains work but should be checked more carefully.
+- The detector was trained mostly on 60–100× confocal images of cultured cells and tissue sections. Other magnifications should be checked more carefully.
 
 ---
 
@@ -89,7 +95,7 @@ Check the outlines on 2–3 of your images before trusting the numbers:
 | A file does not open | Open it once with *File › Import › Bio-Formats*, then start the detector. |
 | Very slow (over a minute) | Normal for very large tiled scans; try a cropped region first. |
 
-Questions, or images where it works badly: open an issue at https://github.com/juglab/cilia-detector-fiji/issues
+Questions, or images where it works badly: open an issue at https://github.com/juglab/cilia-detector-fiji/issues (or contact Aman Kukde, MAIAS, Human Technopole).
 
 ---
 
