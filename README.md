@@ -3,7 +3,7 @@
 # Cilia Detect-inator for Fiji
 
 Finds primary cilia in fluorescence images, measures their length, and lets you fix mistakes by hand.
-**Made for ARL13B-type cilia stains. Not recommended for tubulin stains** (acetylated or other).
+**Made for ARL13B-type cilia stains.** There is also a separate model for tubulin stains (acetylated tubulin), as a **test version**: see [Tubulin stains](#tubulin-stains-test-version).
 Works on 2D images and z-stacks. Runs on any computer's CPU (Mac, Windows, Linux): no GPU, no Python, no account.
 
 <p align="center"><img src="docs/panel_2_result.png" width="760" alt="The Cilia Detect-inator window: steps on the left, a numbered list of all cilia on the right"></p>
@@ -19,7 +19,7 @@ Works on 2D images and z-stacks. Runs on any computer's CPU (Mac, Windows, Linux
 4. Click **Add Unlisted Site**. In the new row, type:
    - **Name:** `Cilia Detect-inator`
    - **URL:** `https://juglab.github.io/cilia-detector-fiji/`
-5. Make sure its box is ticked. Click **Apply and Close**, then **Apply Changes** (it downloads about 260 MB).
+5. Make sure its box is ticked. Click **Apply and Close**, then **Apply Changes** (it downloads about 340 MB).
 6. **Restart Fiji.**
 
 You now have **Plugins › Cilia › Cilia Detect-inator**. Future improvements arrive through Fiji's normal **Help › Update...**
@@ -52,10 +52,13 @@ You now have **Plugins › Cilia › Cilia Detect-inator**. Future improvements 
 2. Start **Plugins › Cilia › Cilia Detect-inator**. One window opens with three steps.
 3. **Step 1, Choose image**
    - *Image:* your open image is already picked (or use *Open...*, or *Or try the example image*).
-   - *Cilia channel:* the channel with your ARL13B-type cilia stain.
+   - *Cilia channel:* the channel with your cilia stain.
+   - *Cilia stain and model:* pick what fits your stain, then keep the same choice for the whole experiment. Try it on one control image first.
+     - *ARL13B: standard*: start here for ARL13B-type stains.
+     - *ARL13B: find more short cilia*: if short, real cilia are missed. It finds more of them, but may also outline more bright dots.
+     - *Tubulin: test version*: for acetylated tubulin. Please read [Tubulin stains](#tubulin-stains-test-version) first.
    - *Nucleus channel (optional):* pick your DAPI/Hoechst channel to also get cilia per 100 nuclei. Use it to compare conditions stained and imaged the same way; it is not the percentage of ciliated cells.
-   - *Basal body channel (optional):* pick your basal body stain (e.g. gamma-tubulin, CEP164) if you have one. Short objects without a basal body nearby are then marked *please check* (see step 2). Without this channel nothing is marked.
-   - *Find more short cilia (optional):* leave it unticked first. If short, real cilia are missed, tick it and run again: it finds more of them, but may also outline more bright dots. Decide on one control image, then keep the same choice for the whole experiment.
+   - *Basal body channel (optional):* pick your basal body stain (e.g. gamma-tubulin, CEP164) if you have one. Short objects without a basal body nearby are then marked *please check* (see step 2). Without this channel nothing is marked. With the tubulin model it works differently: outlines without a basal body at one end are removed.
    - *Pixel size:* read from the file. If it says **missing**, type the size of one pixel in µm (from your microscope settings, e.g. `0.065`). This matters: a wrong pixel size gives wrong lengths and missed cilia.
    - Press **Find cilia**. The first run takes a few seconds longer while the model loads.
 4. **Step 2, Check**: an image named *Cilia check* opens (the maximum projection of your stack) with a numbered outline around each cilium. The same numbers appear in the list on the right.
@@ -88,12 +91,29 @@ You now have **Plugins › Cilia › Cilia Detect-inator**. Future improvements 
 Check the outlines on 2–3 of your images before trusting the numbers:
 
 - **It finds things that are not cilia** (long fibres, bright dots, cell edges): remove them, save, and tell us which kind of image.
-- **Bright dots:** very short, bright ARL13B dots can be counted as cilia, above all when *Find more short cilia* is ticked. A basal body channel helps to find them (orange, *please check*).
-- **Tubulin stains** (acetylated or other tubulin) are **not recommended**. Pieces of stained microtubules can be outlined as cilia, and in our re-analysis of one published tubulin-stained dataset the tool confirmed only 1 of 4 reported differences. The tool warns when an image looks like this, but the warning does not catch every case.
-- **Updated from an earlier version?** The model changed on 24 December 2026 (twice that day), so counts change. Do not mix results from two versions, or with and without *Find more short cilia*, in one experiment; run all images again. The `model` column in the tables says which one was used.
+- **Bright dots:** very short, bright ARL13B dots can be counted as cilia, above all with *ARL13B: find more short cilia*. A basal body channel helps to find them (orange, *please check*).
+- **Tubulin stains:** do not use the two ARL13B models on them, because they outline many microtubules. Choose *Tubulin: test version* and read the section below.
+- **Updated from an earlier version?** The ARL13B models changed on 24 December 2026 (twice that day), so counts change. Do not mix results from two versions, or from two choices of *Cilia stain and model*, in one experiment; run all images again. The `model` column in the tables says which one was used.
 - **It misses obvious cilia**: check the channel and the pixel size first. Then add the missed ones, save, and send us the image and the corrections folder.
 - **Lengths** are measured on the maximum projection, so cilia tilted in z come out a little shorter than in 3D.
 - The detector was trained mostly on 60–100× confocal images of cultured cells and tissue sections. Other magnifications should be checked more carefully.
+
+### Tubulin stains (test version)
+
+Tubulin also stains microtubules, and short pieces of them look like cilia. This model is therefore less accurate than the ARL13B ones. If you can choose the stain, use ARL13B.
+
+We tested it on public images from a lab the model had never seen (BioImage Archive S-BIAD1044: mouse 3T3 cells, acetylated tubulin, no basal body channel), against that lab's own hand marks:
+
+- it found **69%** of the 322 marked cilia
+- it left **92%** of the 593 cells marked as having no cilium clean
+
+What this means for you:
+
+- **Only compare conditions** stained and imaged the same way. Do not report the count as the true number or percentage of cilia.
+- **Add a basal body channel if you have one** (e.g. gamma-tubulin, CEP164, CEP170). Outlines without a basal body at one end are then removed. This takes out many false ones, but also some real cilia. If the basal body stain is noisy, the tool warns you: do not trust that image.
+- **Use the same setup for all images:** always with, or always without, the basal body channel.
+- **Known limits:** only one new lab and cell type were tested. In conditions where many cells had cilia, more of the cells without one got a false outline (about 1 in 5, from only 62 cells). Only acetylated tubulin was tested this way.
+- **Look at the outlines** on a few images of each condition before using the numbers.
 
 ---
 
