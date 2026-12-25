@@ -125,7 +125,8 @@ What this means for you:
 | *"cannot be updated because it is read-only"* | Your Fiji is in a locked folder. Download your own copy from fiji.sc. |
 | *Pixel size: missing* | Your file has no calibration. Type the pixel size in µm. |
 | A file does not open | Open it once with *File › Import › Bio-Formats*, then start the detector. |
-| Very slow (over a minute) | Normal for very large tiled scans; try a cropped region first. |
+| Very slow (over a minute) | Normal for large images; the time left is shown. For very large tiled scans, try a cropped region first. |
+| Fiji ran out of memory or froze on a large image | Fixed on 25 December 2026: large images now need about 6 to 7 GB instead of up to 28 GB, with the same results. Run *Help › Update...* |
 
 Questions, or images where it works badly: open an issue at https://github.com/juglab/cilia-detector-fiji/issues (or contact Aman Kukde, MAIAS, Human Technopole).
 
