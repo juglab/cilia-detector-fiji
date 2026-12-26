@@ -73,11 +73,11 @@ You now have **Plugins › Cilia › Cilia Detect-inator**. Future improvements 
    - **Orange = please check** (only with a basal body channel): short objects, under 1.5 µm, with no basal body nearby. Some are real cilia, some are only bright dots. *Show next* jumps to each one; press *Keep* or *Remove*. You can skip this: they stay counted as cilia, and the results also give the number without the unchecked ones.
    - **Undo** steps back through every change.
    - Click a row in the list to highlight that cilium on the image (white).
-   - **Length limits (optional):** *Keep lengths from [ ] to [ ] µm* leaves out anything shorter or longer, e.g. small specks or long fibres that are not cilia. They turn grey, are not counted, and appear in the table as `filtered`. *Keep anyway* overrides it for one cilium. Empty boxes mean no limit; the values are remembered and also used in folder mode.
+   - **Length limits (optional):** *Keep lengths from [ ] to [ ] µm* leaves out anything shorter or longer, e.g. small specks or long fibres that are not cilia. They turn grey, are not counted, and appear in the table as `filtered`. *Keep anyway* overrides it for one cilium. Empty boxes mean no limit; the values are remembered and also used in folder mode, which tells you before it starts and writes the limit in the `note` column.
 5. **Step 3, Save**: press **Save results**. Next to your image you get:
    - `<image>_cilia.csv`: one row per cilium, numbered as on the image, with its length in µm and its status (kept, removed, filtered, added by hand)
    - `<image>_cilia_summary.csv`: one row for the image (number of cilia, median length, cilia per 100 nuclei if you chose a nucleus channel, any warning, how many are still to check, and the number of cilia without those)
-   - `<image>_cilia_outlines.zip`: the outlines (open in Fiji's ROI Manager)
+   - `<image>_cilia_outlines.zip`: the outlines of the kept cilia, including your corrections (open in Fiji's ROI Manager)
    - `<image>_cilia.png`: a picture with the outlines drawn on
    - `<image>_cilia_corrections/`: your corrections (useful to us for improving the detector)
    - `<image>_CQP.tif` and `<image>_CQP_settings.txt`, only if you tick *Also save a file for CiliaQ*: your final cilia in a form [CiliaQ](https://github.com/hansenjn/CiliaQ) can open directly, to measure stain intensity and more. Skip CiliaQ Preparator; the settings file lists what to enter. The image is flat (2D), so cilia tilted in z come out shorter than in 3D, and CiliaQ's lengths depend on its blur setting. Works in folder mode too.
